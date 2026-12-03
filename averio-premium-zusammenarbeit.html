@@ -724,7 +724,7 @@ html[data-theme="light"] .sidebar-cta-card { background: #FFFFFF !important; bor
 </nav>
 
 <!-- Mobile Menü -->
-<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" inert>
   <ul class="nav-mobile-links">
     <li><a href="index.html#hero" onclick="closeMobileMenu()">Home</a></li>
     <li class="nmm-h">Leistungen &amp; Preise</li>
@@ -752,6 +752,7 @@ html[data-theme="light"] .sidebar-cta-card { background: #FFFFFF !important; bor
   <div class="nav-mobile-divider"></div>
   <a href="/sichtbarkeitscheck" class="nav-mobile-cta" onclick="closeMobileMenu()">Google-Sichtbarkeitscheck</a>
 </div>
+<main id="main">
 
 
 <!-- â•â•â•â• HERO â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
@@ -1256,6 +1257,7 @@ html[data-theme="light"] .sidebar-cta-card { background: #FFFFFF !important; bor
 </section>
 
 <!-- â•â•â•â• FOOTER â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+</main>
 <footer class="page-footer">
   <p>&#169; 2025 Averio Media &#183; Marie B&#246;ttiger &nbsp;&#183;&nbsp;
     <a href="/impressum">Impressum</a> &nbsp;&#183;&nbsp;
@@ -1384,7 +1386,7 @@ gsap.from('.f-chip', { opacity: 0, scale: .8, duration: .6, ease: 'back.out(1.4)
 
   function openMobileMenu() {
     burger.classList.add('open');
-    menu.classList.add('open');
+    menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1392,7 +1394,7 @@ gsap.from('.f-chip', { opacity: 0, scale: .8, duration: .6, ease: 'back.out(1.4)
 
   window.closeMobileMenu = function () {
     burger.classList.remove('open');
-    menu.classList.remove('open');
+    menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

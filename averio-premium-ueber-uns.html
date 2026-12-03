@@ -487,7 +487,7 @@ html[data-theme="light"] .badge-label          { color: #495057 !important; }
 </nav>
 
 <!-- Mobile Menü -->
-<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" inert>
   <ul class="nav-mobile-links">
     <li><a href="index.html#hero" onclick="closeMobileMenu()">Home</a></li>
     <li class="nmm-h">Leistungen &amp; Preise</li>
@@ -515,6 +515,7 @@ html[data-theme="light"] .badge-label          { color: #495057 !important; }
   <div class="nav-mobile-divider"></div>
   <a href="/sichtbarkeitscheck" class="nav-mobile-cta" onclick="closeMobileMenu()">Google-Sichtbarkeitscheck</a>
 </div>
+<main id="main">
 
 
 <!-- ════ HERO ═════════════════════════════════════════════ -->
@@ -685,6 +686,7 @@ html[data-theme="light"] .badge-label          { color: #495057 !important; }
 </section>
 
 <!-- ════ FOOTER ═══════════════════════════════════════════ -->
+</main>
 <footer class="about-footer">
   <p>© 2025 Averio Media · Marie Böttiger &nbsp;·&nbsp;
     <a href="/impressum">Impressum</a> &nbsp;·&nbsp;
@@ -715,7 +717,7 @@ html[data-theme="light"] .badge-label          { color: #495057 !important; }
 
   function openMobileMenu() {
     burger.classList.add('open');
-    menu.classList.add('open');
+    menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -723,7 +725,7 @@ html[data-theme="light"] .badge-label          { color: #495057 !important; }
 
   window.closeMobileMenu = function () {
     burger.classList.remove('open');
-    menu.classList.remove('open');
+    menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

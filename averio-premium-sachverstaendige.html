@@ -584,7 +584,7 @@
 </nav>
 
 <!-- Mobile Menü -->
-<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" inert>
   <ul class="nav-mobile-links">
     <li><a href="index.html#hero" onclick="closeMobileMenu()">Home</a></li>
     <li class="nmm-h">Leistungen &amp; Preise</li>
@@ -612,6 +612,7 @@
   <div class="nav-mobile-divider"></div>
   <a href="/sichtbarkeitscheck" class="nav-mobile-cta" onclick="closeMobileMenu()">Google-Sichtbarkeitscheck</a>
 </div>
+<main id="main">
 
 
   <!-- ═══════════════════════════════════════════════
@@ -1009,7 +1010,8 @@
   <!-- ═══════════════════════════════════════════════
        FOOTER
   ════════════════════════════════════════════════ -->
-  <footer>
+  </main>
+<footer>
     © 2025 Averio Media · Marie Böttiger ·
     <a href="/impressum">Impressum</a> ·
     <a href="/datenschutz">Datenschutz</a> ·
@@ -1067,7 +1069,7 @@
 
   function openMobileMenu() {
     burger.classList.add('open');
-    menu.classList.add('open');
+    menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1075,7 +1077,7 @@
 
   window.closeMobileMenu = function () {
     burger.classList.remove('open');
-    menu.classList.remove('open');
+    menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

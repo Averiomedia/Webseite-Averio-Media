@@ -316,7 +316,7 @@ html[data-theme="light"] .k-group-title { color: #495057; }
 </nav>
 
 <!-- Mobile Menü -->
-<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" inert>
   <ul class="nav-mobile-links">
     <li><a href="index.html#hero" onclick="closeMobileMenu()">Home</a></li>
     <li class="nmm-h">Leistungen &amp; Preise</li>
@@ -344,6 +344,7 @@ html[data-theme="light"] .k-group-title { color: #495057; }
   <div class="nav-mobile-divider"></div>
   <a href="/sichtbarkeitscheck" class="nav-mobile-cta" onclick="closeMobileMenu()">Google-Sichtbarkeitscheck</a>
 </div>
+<main id="main">
 
 
 <!-- ════ HERO ════════════════════════════════════════ -->
@@ -464,6 +465,7 @@ html[data-theme="light"] .k-group-title { color: #495057; }
 </div>
 
 <!-- ════ FOOTER ═══════════════════════════════════════ -->
+</main>
 <footer class="k-footer">
   <p>&copy; 2025 Averio Media &middot; Marie B&ouml;ttiger &nbsp;&middot;&nbsp;
     <a href="/impressum">Impressum</a> &nbsp;&middot;&nbsp;
@@ -573,7 +575,7 @@ function submitKontakt(e) {
 
   function openMobileMenu() {
     burger.classList.add('open');
-    menu.classList.add('open');
+    menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -581,7 +583,7 @@ function submitKontakt(e) {
 
   window.closeMobileMenu = function () {
     burger.classList.remove('open');
-    menu.classList.remove('open');
+    menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

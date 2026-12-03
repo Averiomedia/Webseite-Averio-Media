@@ -424,7 +424,7 @@ html[data-theme="light"] .conf-footer a         { color: #495057 !important; }
 </nav>
 
 <!-- Mobile Menü -->
-<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" inert>
   <ul class="nav-mobile-links">
     <li><a href="index.html#hero" onclick="closeMobileMenu()">Home</a></li>
     <li class="nmm-h">Leistungen &amp; Preise</li>
@@ -829,7 +829,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
   function openMobileMenu() {
     burger.classList.add('open');
-    menu.classList.add('open');
+    menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -837,7 +837,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
   window.closeMobileMenu = function () {
     burger.classList.remove('open');
-    menu.classList.remove('open');
+    menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

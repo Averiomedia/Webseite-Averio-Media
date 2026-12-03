@@ -1027,7 +1027,7 @@ html[data-theme="light"] .footer a               { color: #495057 !important; }
 </nav>
 
 <!-- Mobile Menü -->
-<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" inert>
   <ul class="nav-mobile-links">
     <li><a href="index.html#hero" onclick="closeMobileMenu()">Home</a></li>
     <li class="nmm-h">Leistungen &amp; Preise</li>
@@ -1055,6 +1055,7 @@ html[data-theme="light"] .footer a               { color: #495057 !important; }
   <div class="nav-mobile-divider"></div>
   <a href="/sichtbarkeitscheck" class="nav-mobile-cta" onclick="closeMobileMenu()">Google-Sichtbarkeitscheck</a>
 </div>
+<main id="main">
 
 
   <!-- ────────────────────────────────────────
@@ -1345,7 +1346,8 @@ html[data-theme="light"] .footer a               { color: #495057 !important; }
   <!-- ────────────────────────────────────────
        7. FOOTER
   ──────────────────────────────────────── -->
-  <footer class="footer">
+  </main>
+<footer class="footer">
     <p>© 2025 Averio Media<span>·</span><a href="#">Marie Böttiger</a><span>·</span><a href="/impressum">Impressum</a><span>·</span>
   <a href="#" id="cookie-settings">Cookie-Einstellungen</a></p>
   </footer>
@@ -1505,7 +1507,7 @@ html[data-theme="light"] .footer a               { color: #495057 !important; }
 
   function openMobileMenu() {
     burger.classList.add('open');
-    menu.classList.add('open');
+    menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1513,7 +1515,7 @@ html[data-theme="light"] .footer a               { color: #495057 !important; }
 
   window.closeMobileMenu = function () {
     burger.classList.remove('open');
-    menu.classList.remove('open');
+    menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

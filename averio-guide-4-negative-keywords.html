@@ -247,7 +247,7 @@ html[data-theme="light"] .lp-band .btn-primary:hover { background: #015a42; }
 </nav>
 
 <!-- Mobile Menü -->
-<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" inert>
   <ul class="nav-mobile-links">
     <li><a href="index.html#hero" onclick="closeMobileMenu()">Home</a></li>
     <li class="nmm-h">Leistungen &amp; Preise</li>
@@ -275,6 +275,7 @@ html[data-theme="light"] .lp-band .btn-primary:hover { background: #015a42; }
   <div class="nav-mobile-divider"></div>
   <a href="/sichtbarkeitscheck" class="nav-mobile-cta" onclick="closeMobileMenu()">Google-Sichtbarkeitscheck</a>
 </div>
+<main id="main">
 
 <!-- ════ HERO ══════════════════════════════════════════ -->
 <section class="lp-hero">
@@ -365,6 +366,7 @@ html[data-theme="light"] .lp-band .btn-primary:hover { background: #015a42; }
   <a href="/anfordern?guide=guide-4" class="btn btn-primary btn-arrow magnetic">Guide anfordern</a>
 </section>
 <!-- FOOTER -->
+</main>
 <footer class="footer">
   <div class="footer-logo">
     <div style="width:24px;height:24px;flex-shrink:0">
@@ -410,12 +412,12 @@ html[data-theme="light"] .lp-band .btn-primary:hover { background: #015a42; }
   var menu   = document.getElementById('nav-mobile');
   if (!burger || !menu) return;
   function openMobileMenu() {
-    burger.classList.add('open'); menu.classList.add('open');
+    burger.classList.add('open'); menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true'); menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
   window.closeMobileMenu = function () {
-    burger.classList.remove('open'); menu.classList.remove('open');
+    burger.classList.remove('open'); menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   };
@@ -434,7 +436,7 @@ html[data-theme="light"] .lp-band .btn-primary:hover { background: #015a42; }
 
   function openMobileMenu() {
     burger.classList.add('open');
-    menu.classList.add('open');
+    menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -442,7 +444,7 @@ html[data-theme="light"] .lp-band .btn-primary:hover { background: #015a42; }
 
   window.closeMobileMenu = function () {
     burger.classList.remove('open');
-    menu.classList.remove('open');
+    menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';

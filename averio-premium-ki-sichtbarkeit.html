@@ -643,7 +643,7 @@ html[data-theme="light"] .sc-vis-chips span { color: #6C757D; background: #F8F9F
 </nav>
 
 <!-- Mobile Menü -->
-<div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+<div class="nav-mobile" id="nav-mobile" aria-hidden="true" inert>
   <ul class="nav-mobile-links">
     <li><a href="index.html#hero" onclick="closeMobileMenu()">Home</a></li>
     <li class="nmm-h">Leistungen &amp; Preise</li>
@@ -671,6 +671,7 @@ html[data-theme="light"] .sc-vis-chips span { color: #6C757D; background: #F8F9F
   <div class="nav-mobile-divider"></div>
   <a href="/sichtbarkeitscheck" class="nav-mobile-cta" onclick="closeMobileMenu()">Google-Sichtbarkeitscheck</a>
 </div>
+<main id="main">
 
 
 <!-- HERO -->
@@ -1079,6 +1080,7 @@ html[data-theme="light"] .sc-vis-chips span { color: #6C757D; background: #F8F9F
 </section>
 
 <!-- FOOTER -->
+</main>
 <footer class="footer">
   <div class="footer-logo">
     <div style="width:24px;height:24px;flex-shrink:0">
@@ -1133,7 +1135,7 @@ html[data-theme="light"] .sc-vis-chips span { color: #6C757D; background: #F8F9F
 
   function openMobileMenu() {
     burger.classList.add('open');
-    menu.classList.add('open');
+    menu.classList.add('open'); menu.inert = false;
     burger.setAttribute('aria-expanded', 'true');
     menu.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1141,7 +1143,7 @@ html[data-theme="light"] .sc-vis-chips span { color: #6C757D; background: #F8F9F
 
   window.closeMobileMenu = function () {
     burger.classList.remove('open');
-    menu.classList.remove('open');
+    menu.classList.remove('open'); menu.inert = true;
     burger.setAttribute('aria-expanded', 'false');
     menu.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
