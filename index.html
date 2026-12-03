@@ -355,6 +355,25 @@ html[data-theme="light"] .hero-photo-badge small { color: #6C757D; }
 .v1-cta-group { display:flex;align-items:stretch;gap:18px;flex-wrap:wrap;margin-bottom:1.2rem; }
 .v1-cta-note { font-size:11px;color:rgba(255,255,255,.50);letter-spacing:.04em; }
 
+/* ── V1: Hero-CTA deutlich größer (Hauptaktion der Startseite) ── */
+.v1-cta-group .btn {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  padding: 20px 40px;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 12px 36px rgba(1,107,79,.5);
+}
+.v1-cta-group .btn::after { font-size: 22px; }
+.v1-cta-group .btn:hover {
+  box-shadow: 0 20px 50px rgba(1,107,79,.65);
+  background: var(--o2);
+}
+@media (max-width: 560px) {
+  .v1-cta-group .btn { font-size: 16px; padding: 17px 32px; }
+}
+
 /* ── Adpacker-style CTA Cards ── */
 .k-cta-card {
   flex: 1; min-width: 220px;
