@@ -271,6 +271,12 @@ html[data-theme="light"] .cs-filter-btn.active { color: #016B4F; background: rgb
   border-bottom: 1px solid rgba(255,255,255,.05);
 }
 .lavue-visual { background: linear-gradient(135deg,#2a1a2e,#150a18); }
+.cs-card-visual--screenshot { height: 200px; }
+.cs-card-visual--screenshot .cs-card-metric {
+  position: relative; z-index: 2;
+  background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+  padding: 10px 20px; border-radius: 10px;
+}
 .cs-card-metric {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   text-align: center;
@@ -588,7 +594,7 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
     <!-- Krause Immobilien – Maklerin -->
     <article class="cs-card reveal reveal-d3" data-branch="immobilien">
       <a href="/case-krause" class="cs-card-link" aria-label="Case Study Krause Immobilien"></a>
-      <div class="cs-card-visual" style="background:linear-gradient(135deg,#1a2a3a,#0e1824)">
+      <div class="cs-card-visual cs-card-visual--screenshot" style="background:url('case-kr-hero.webp') center top/cover no-repeat">
         <div class="cs-card-metric"><span class="cs-card-metric-num">1</span><span class="cs-card-metric-key">Custom Website</span></div>
       </div>
       <div class="cs-card-body">
@@ -607,7 +613,7 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
     <!-- Krause Gutachterin – Sachverständigenbüro -->
     <article class="cs-card reveal reveal-d4" data-branch="immobilien">
       <a href="/case-krause-gutachterin" class="cs-card-link" aria-label="Case Study Krause Gutachterin"></a>
-      <div class="cs-card-visual" style="background:linear-gradient(135deg,#2a1a3a,#180e24)">
+      <div class="cs-card-visual cs-card-visual--screenshot" style="background:url('case-kg-hero.webp') center top/cover no-repeat">
         <div class="cs-card-metric"><span class="cs-card-metric-num">3×</span><span class="cs-card-metric-key">mehr Kontakte/Tag</span></div>
       </div>
       <div class="cs-card-body">
