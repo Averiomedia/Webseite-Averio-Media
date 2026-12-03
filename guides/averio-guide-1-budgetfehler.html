@@ -51,7 +51,7 @@ body { font-family: 'Figtree', sans-serif; background: var(--bg); color: var(--i
 }
 .kicker {
   font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-  color: #8a8a8a; margin-bottom: 18px;
+  color: #6B6B6B; margin-bottom: 18px;
 }
 h1 {
   font-size: clamp(25px, 3.4vw, 37px); font-weight: 800; letter-spacing: -.02em;
@@ -84,7 +84,7 @@ h1 {
   box-shadow: 0 10px 24px rgba(1,107,79,.35);
 }
 .doc-badge svg { width: 14px; height: 14px; margin-top: 2px; }
-.doc-caption { font-size: 11.5px; color: #9a9a9a; margin-top: 26px; line-height: 1.6; }
+.doc-caption { font-size: 11.5px; color: #6B6B6B; margin-top: 26px; line-height: 1.6; }
 
 .benefits {
   background: var(--card); border: 1px solid var(--border); border-radius: 18px;
@@ -119,7 +119,7 @@ h1 {
 }
 .feature-ic { height: 40px; margin-bottom: 16px; }
 .feature-ic svg { width: 34px; height: 34px; }
-.feature h3 { font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 8px; line-height: 1.35; }
+.feature h2 { font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 8px; line-height: 1.35; }
 .feature p { font-size: 12.5px; color: var(--muted); line-height: 1.65; max-width: 250px; margin: 0 auto; }
 
 /* GATE (Formular) */
@@ -146,9 +146,9 @@ h1 {
 .gate-input::placeholder { color: #b5b5b5; }
 .gate-check { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0 6px; }
 .gate-check input { margin-top: 3px; accent-color: var(--g); flex-shrink: 0; width: 15px; height: 15px; }
-.gate-check label { font-size: 12px; color: #777; line-height: 1.6; }
+.gate-check label { font-size: 12px; color: #6B6B6B; line-height: 1.6; }
 .gate-check label a { color: var(--g); font-weight: 600; text-decoration: none; }
-.gate-legal { font-size: 11px; color: #aaa; margin: 12px 0 2px; line-height: 1.5; }
+.gate-legal { font-size: 11px; color: #6B6B6B; margin: 12px 0 2px; line-height: 1.5; }
 .gate-btn {
   width: 100%; padding: 15px; background: var(--g); color: #fff;
   border: none; border-radius: 100px; font-size: 14.5px; font-weight: 700;
@@ -159,11 +159,11 @@ h1 {
 }
 .gate-btn:hover { background: var(--g-dark); transform: translateY(-2px); }
 .gate-btn:disabled { opacity: .6; cursor: wait; transform: none; }
-.gate-fine { font-size: 11px; color: #aaa; text-align: center; margin-top: 10px; }
+.gate-fine { font-size: 11px; color: #6B6B6B; text-align: center; margin-top: 10px; }
 
 /* FOOTER */
-.footer { text-align: center; padding: 0 0 44px; font-size: 12px; color: #9a9a9a; }
-.footer a { color: #777; text-decoration: none; }
+.footer { text-align: center; padding: 0 0 44px; font-size: 12px; color: #6B6B6B; }
+.footer a { color: var(--g); text-decoration: underline; text-underline-offset: 3px; }
 .footer a:hover { color: var(--g); }
 
 /* RESPONSIVE */
@@ -254,17 +254,17 @@ h1 {
   <section class="features">
       <div class="feature">
         <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v10M8 10l4 4 4-4" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h14" stroke="#111" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-        <h3>In 2 Schritten zum Guide</h3>
+        <h2>In 2 Schritten zum Guide</h2>
         <p>Klicke auf den Button, trage deine Daten ein und erhalte den Guide direkt nach der Bestätigung per E-Mail.</p>
       </div>
       <div class="feature">
         <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5C4 5.7 4.7 5 5.5 5H10c1.1 0 2 .9 2 2v12c0-1.1-.9-2-2-2H5.5C4.7 17 4 16.3 4 15.5v-9z" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 6.5C20 5.7 19.3 5 18.5 5H14c-1.1 0-2 .9-2 2v12c0-1.1.9-2 2-2h4.5c.8 0 1.5-.7 1.5-1.5v-9z" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
-        <h3>Praxisorientiert</h3>
+        <h2>Praxisorientiert</h2>
         <p>Basierend auf dem echten Agentur-Alltag – ohne Theorie-Ballast, ohne Floskeln.</p>
       </div>
       <div class="feature">
         <div class="feature-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M14.5 6.5a4 4 0 01-5.7 5.4L5 15.7 8.3 19l3.8-3.8a4 4 0 005.4-5.7l-2.4 2.4-2.1-2.1 2.5-2.3z" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-        <h3>Sofort umsetzbar</h3>
+        <h2>Sofort umsetzbar</h2>
         <p>Du kannst die Inhalte direkt nach dem Lesen in deinem Google-Ads-Konto umsetzbar machen.</p>
       </div>
   </section>
