@@ -333,8 +333,12 @@
       styleEl.textContent = css;
       document.head.appendChild(styleEl);
     }
-    /* HTML vor </body> */
-    document.body.insertAdjacentHTML('beforeend', html);
+    /* HTML vor </body> – nur einfuegen, wenn noch keines im DOM steht
+       (die index-Seiten halten das Banner statisch, dort wuerde sonst eine
+       zweite, ungenutzte Kopie mit doppelten IDs entstehen) */
+    if (!document.getElementById('cb-banner')) {
+      document.body.insertAdjacentHTML('beforeend', html);
+    }
     initBanner();
   }
 
