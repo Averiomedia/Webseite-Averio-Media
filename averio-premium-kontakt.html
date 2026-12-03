@@ -207,10 +207,13 @@ body { background: var(--bg); }
 /* ── FOOTER ── */
 .k-footer {
   text-align: center; padding: 40px 24px; font-size: 12px;
-  color: rgba(255,255,255,.2); border-top: 1px solid rgba(255,255,255,.06);
+  color: rgba(255,255,255,.5); border-top: 1px solid rgba(255,255,255,.06);
 }
-.k-footer a { color: rgba(255,255,255,.35); text-decoration: none; }
-.k-footer a:hover { color: var(--o); }
+.k-footer a {
+  color: rgba(255,255,255,.72); text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35);
+}
+.k-footer a:hover { color: #2ED5A0; text-decoration-color: #2ED5A0; }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
@@ -235,9 +238,10 @@ html[data-theme="light"] .k-form select {
 }
 html[data-theme="light"] .k-check-opt { color: #495057; background: #F8F9FA; border-color: #DEE2E6; }
 html[data-theme="light"] .k-budget-pill { color: #495057; background: #F8F9FA; border-color: #DEE2E6; }
-html[data-theme="light"] .k-dsgvo label { color: #868E96; }
-html[data-theme="light"] .k-footer { color: #ADB5BD; border-top-color: #E9ECEF; }
-html[data-theme="light"] .k-footer a { color: #868E96; }
+html[data-theme="light"] .k-dsgvo label { color: #666E76; }
+html[data-theme="light"] .k-card p { color: #4A5568 !important; }
+html[data-theme="light"] .k-footer { color: #666E76; border-top-color: #E9ECEF; }
+html[data-theme="light"] .k-footer a { color: #495057; }
 html[data-theme="light"] .k-info-card { background: #F8F9FA; border-color: #E9ECEF; }
 html[data-theme="light"] .k-card { background: #fff; border-color: #E9ECEF; }
 html[data-theme="light"] .k-group-title { color: #495057; }
@@ -401,7 +405,7 @@ html[data-theme="light"] .k-group-title { color: #495057; }
 
     <form id="kontakt-form" class="k-form" onsubmit="submitKontakt(event)">
       <!-- Honeypot -->
-      <input type="text" name="website" id="k-website" autocomplete="off" tabindex="-1" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+      <input type="text" name="website" id="k-website" autocomplete="off" tabindex="-1" aria-hidden="true" aria-label="Dieses Feld bitte leer lassen" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 
       <!-- Name + E-Mail -->
       <div class="k-row">
@@ -415,55 +419,19 @@ html[data-theme="light"] .k-group-title { color: #495057; }
         </div>
       </div>
 
-      <!-- Telefon + Website -->
-      <div class="k-row">
-        <div>
-          <label for="k-telefon">Telefon</label>
-          <input type="tel" id="k-telefon" placeholder="+49 151 00000000">
-        </div>
-        <div>
-          <label for="k-url">Website-URL</label>
-          <input type="url" id="k-url" placeholder="https://deine-firma.de">
-        </div>
+      <!-- Telefon (optional) -->
+      <div>
+        <label for="k-telefon">Telefon <span style="font-weight:400;color:#666">(optional)</span></label>
+        <input type="tel" id="k-telefon" placeholder="+49 151 00000000" autocomplete="tel">
       </div>
 
-      <!-- Wo stehst du? -->
+      <!-- Nachricht (optional) -->
       <div>
-        <div class="k-group-title">Wobei kann ich dir helfen?</div>
-        <div class="k-check-row">
-          <label class="k-check-opt">
-            <input type="radio" name="hilfe" value="ads-check"> Bereits Google Ads &ndash; Ads-Check
-          </label>
-          <label class="k-check-opt">
-            <input type="radio" name="hilfe" value="starten"> Mit Google Ads starten
-          </label>
-        </div>
+        <label for="k-nachricht">Worum geht es? <span style="font-weight:400;color:#666">(optional)</span></label>
+        <textarea id="k-nachricht" rows="3" placeholder="Z. B. Google Ads laufen nicht, ich will mit Google Ads starten, neue Website …"></textarea>
       </div>
 
-      <!-- Werbebudget -->
-      <div>
-        <div class="k-group-title">Monatliches Werbebudget</div>
-        <div class="k-budget-row">
-          <label class="k-budget-pill">
-            <input type="radio" name="budget" value="1000-2000"> 1.000–2.000 €
-          </label>
-          <label class="k-budget-pill">
-            <input type="radio" name="budget" value="2000-5000"> 2.000–5.000 €
-          </label>
-          <label class="k-budget-pill">
-            <input type="radio" name="budget" value="5000-10000"> 5.000–10.000 €
-          </label>
-          <label class="k-budget-pill">
-            <input type="radio" name="budget" value="10000+"> Über 10.000 €
-          </label>
-        </div>
-      </div>
-
-      <!-- Nachricht -->
-      <div>
-        <label for="k-nachricht">Nachricht</label>
-        <textarea id="k-nachricht" rows="4" placeholder="Beschreibe kurz deine aktuelle Situation und was du dir von Google Ads erhoffst..."></textarea>
-      </div>
+      
 
       <!-- DSGVO -->
       <div class="k-dsgvo">
@@ -471,12 +439,12 @@ html[data-theme="light"] .k-group-title { color: #495057; }
         <label for="k-dsgvo">Ich habe die <a href="/datenschutz">Datenschutzerkl&auml;rung</a> gelesen und stimme der Verarbeitung meiner Daten zu.</label>
       </div>
 
-      <button type="submit" id="k-submit" class="k-submit">Anfrage senden</button>
+      <button type="submit" id="k-submit" class="k-submit">Nachricht senden</button>
     </form>
 
     <div id="kontakt-success" style="display:none;text-align:center;padding:2.5rem 0">
       <div style="font-size:32px;margin-bottom:12px;color:#016B4F">&#10003;</div>
-      <h3 style="font-family:var(--fh);font-size:20px;font-weight:700;color:#fff;margin-bottom:8px">Anfrage gesendet!</h3>
+      <h3 style="font-family:var(--fh);font-size:20px;font-weight:700;color:#fff;margin-bottom:8px">Nachricht gesendet!</h3>
       <p style="font-size:14px;color:#888;max-width:360px;margin:0 auto;line-height:1.6">Ich melde mich innerhalb von 24 Stunden persönlich bei dir. Bis dahin kannst du auch direkt einen Termin buchen.</p>
     </div>
   </div>
@@ -561,9 +529,6 @@ function submitKontakt(e) {
   btn.disabled = true;
   btn.textContent = 'Wird gesendet …';
 
-  var hilfe = document.querySelector('input[name="hilfe"]:checked');
-  var budget = document.querySelector('input[name="budget"]:checked');
-
   fetch(NFORMS_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -572,10 +537,7 @@ function submitKontakt(e) {
       Name:      document.getElementById('k-name').value.trim(),
       Email:     document.getElementById('k-email').value.trim(),
       Telefon:   document.getElementById('k-telefon').value.trim() || '–',
-      Website:   document.getElementById('k-url').value.trim() || '–',
-      Hilfe:     hilfe ? hilfe.value : '–',
-      Budget:    budget ? budget.value : '–',
-      Nachricht: document.getElementById('k-nachricht').value.trim()
+      Nachricht: document.getElementById('k-nachricht').value.trim() || '–'
     })
   }).then(function() {
     window.location.href = 'averio-anfrage-bestaetigt.html';
