@@ -259,8 +259,8 @@
 
         <!-- Notwendig (immer aktiv) -->
         <div class="cb-toggle-row">
-          <label class="cb-switch" aria-label="Technisch notwendig — immer aktiv">
-            <input type="checkbox" checked disabled>
+          <label class="cb-switch">
+            <input type="checkbox" checked disabled aria-label="Technisch notwendig – immer aktiv">
             <span class="cb-slider"></span>
           </label>
           <div class="cb-toggle-label">
@@ -271,8 +271,8 @@
 
         <!-- Google Tag Manager -->
         <div class="cb-toggle-row">
-          <label class="cb-switch" aria-label="Google Tag Manager aktivieren">
-            <input type="checkbox" id="cb-gtm">
+          <label class="cb-switch">
+            <input type="checkbox" id="cb-gtm" aria-label="Google Tag Manager aktivieren">
             <span class="cb-slider"></span>
           </label>
           <div class="cb-toggle-label">
@@ -283,8 +283,8 @@
 
         <!-- Marketing -->
         <div class="cb-toggle-row">
-          <label class="cb-switch" aria-label="Marketing und Werbung aktivieren">
-            <input type="checkbox" id="cb-marketing">
+          <label class="cb-switch">
+            <input type="checkbox" id="cb-marketing" aria-label="Marketing und Werbung aktivieren">
             <span class="cb-slider"></span>
           </label>
           <div class="cb-toggle-label">

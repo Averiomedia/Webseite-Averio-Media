@@ -144,7 +144,7 @@ body::before {
   font-size: 10px;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.2);
+  color: rgba(255,255,255,.62);
 }
 
 /* ── NAV ──────────────────────────────────────────────── */
@@ -1103,7 +1103,7 @@ body::before {
 }
 .cta-h em { color: var(--light); font-style: normal; }
 .cta-sub { font-size: 15px; color: #666; line-height: 1.8; margin-bottom: 2rem; }
-.cta-note { font-size: 11px; color: rgba(168,216,240,.25); margin-top: 1rem; }
+.cta-note { font-size: 11px; color: rgba(168,216,240,.72); margin-top: 1rem; }
 
 /* ── FAQ SECTION ──────────────────────────────────────── */
 .faq-section .max-w {
@@ -1179,7 +1179,7 @@ body::before {
 }
 .footer-logo { display: flex; align-items: center; gap: 10px; }
 .footer-logo-name { font-family: var(--fh); font-size: 13px; font-weight: 800; color: #555; }
-.footer-copy { font-size: 11px; color: #444; }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,.6); }
 .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
 .footer-links a { font-size: 11px; color: #444; text-decoration: none; transition: color .2s; }
 .footer-links a:hover { color: #888; }
@@ -1526,7 +1526,7 @@ html[data-theme="light"] .theme-toggle:hover {
 html[data-theme="light"] #preloader { background: #FFFFFF; }
 html[data-theme="light"] .pl-logo { color: #0D1117; }
 html[data-theme="light"] .pl-bar-track { background: #DEE2E6; }
-html[data-theme="light"] .pl-label { color: #868E96; }
+html[data-theme="light"] .pl-label { color: #666E76; }
 html[data-theme="light"] .pl-count { color: var(--o); }
 
 /* ── 4. NAV ───────────────────────────────────────────── */
@@ -1599,7 +1599,7 @@ html[data-theme="light"] .btn-ghost:hover {
 html[data-theme="light"] .section      { border-top-color: #DEE2E6; }
 html[data-theme="light"] .section-alt  { background: #F8F9FA; }
 html[data-theme="light"] .section-dark { background: #F1F3F5; }
-html[data-theme="light"] .sec-eyebrow  { color: var(--ice) !important; opacity: .9; }
+html[data-theme="light"] .sec-eyebrow  { color: var(--ice) !important; }
 html[data-theme="light"] .sec-title    { color: #0D1117 !important; }
 html[data-theme="light"] .sec-body     { color: #495057 !important; }
 
@@ -1772,7 +1772,7 @@ html[data-theme="light"] .v1-testi-card {
 }
 html[data-theme="light"] .v1-testi-name { color: #0D1117 !important; }
 html[data-theme="light"] .v1-testi-text { color: #495057 !important; }
-html[data-theme="light"] .v1-testi-role { color: #868E96 !important; }
+html[data-theme="light"] .v1-testi-role { color: #666E76 !important; }
 
 /* CTA-Hinweis (v1) */
 html[data-theme="light"] .v1-cta-note { color: #868E96 !important; }
@@ -1810,7 +1810,7 @@ html[data-theme="light"] #guides    [style*="color:#fff"] {
 html[data-theme="light"] #preloader              { background: #ffffff !important; }
 html[data-theme="light"] .pl-logo               { color: #0D1117 !important; }
 html[data-theme="light"] .pl-bar-track          { background: #DEE2E6 !important; }
-html[data-theme="light"] .pl-label              { color: #868E96 !important; }
+html[data-theme="light"] .pl-label              { color: #666E76 !important; }
 html[data-theme="light"] .pl-count              { color: var(--o) !important; }
 
 /* ── Hero — hell (einheitlich mit restlicher Seite) */
@@ -1843,7 +1843,7 @@ html[data-theme="light"] .cta-section {
 }
 html[data-theme="light"] .cta-h                 { color: #ffffff !important; }
 html[data-theme="light"] .cta-sub               { color: rgba(255,255,255,.52) !important; }
-html[data-theme="light"] .cta-note              { color: rgba(255,255,255,.22) !important; }
+html[data-theme="light"] .cta-note              { color: rgba(255,255,255,.75) !important; }
 html[data-theme="light"] .cta-section .btn-ghost {
   border-color: rgba(255,255,255,.14) !important;
   color: rgba(255,255,255,.62) !important;
@@ -1862,7 +1862,7 @@ html[data-theme="light"] .footer {
 }
 html[data-theme="light"] .footer-logo-name      { color: #ffffff !important; }
 html[data-theme="light"] .footer-logo-sub       { color: #4a4a4a !important; }
-html[data-theme="light"] .footer-copy           { color: rgba(255,255,255,.18) !important; }
+html[data-theme="light"] .footer-copy           { color: rgba(255,255,255,.6) !important; }
 html[data-theme="light"] .footer-links a        { color: rgba(255,255,255,.28) !important; }
 html[data-theme="light"] .footer-links a:hover  { color: var(--o) !important; }
 
@@ -2091,6 +2091,9 @@ html[data-theme="light"] strong[style*="color:#aaa"] { color: #212529 !important
   text-decoration: none;
   transition: color .2s, transform .2s;
 }
+/* Lange Menue-Eintraege muessen umbrechen duerfen – sonst laeuft die Spalte
+   (z. B. "GEO-Optimierung (KI) — Answer Engine Optimization") in die naechste */
+.nav-links .mega-col a { white-space: normal; overflow-wrap: break-word; }
 .mega-col a:hover { color: #fff; transform: translateX(4px); }
 html[data-theme="light"] .mega {
   background: rgba(255,255,255,.98);
