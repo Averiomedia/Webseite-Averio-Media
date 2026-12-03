@@ -1181,8 +1181,8 @@ body::before {
 .footer-logo-name { font-family: var(--fh); font-size: 13px; font-weight: 800; color: #555; }
 .footer-copy { font-size: 11px; color: rgba(255,255,255,.6); }
 .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-.footer-links a { font-size: 11px; color: #444; text-decoration: none; transition: color .2s; }
-.footer-links a:hover { color: #888; }
+.footer-links a { font-size: 11px; color: rgba(255,255,255,.72); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: #fff; }
 
 /* ── BUTTONS ──────────────────────────────────────────── */
 .btn {
@@ -1708,7 +1708,7 @@ html[data-theme="light"] .footer {
 html[data-theme="light"] .footer-logo-name { color: #0D1117 !important; }
 html[data-theme="light"] .footer-copy      { color: #868E96 !important; }
 html[data-theme="light"] .footer-links a   { color: #868E96 !important; }
-html[data-theme="light"] .footer-links a:hover { color: var(--o) !important; }
+html[data-theme="light"] .footer-links a:hover { color: #2ED5A0 !important; }
 
 /* ── 15. SCROLLBAR ────────────────────────────────────── */
 html[data-theme="light"] ::-webkit-scrollbar-track { background: #F1F3F5; }
@@ -1863,8 +1863,8 @@ html[data-theme="light"] .footer {
 html[data-theme="light"] .footer-logo-name      { color: #ffffff !important; }
 html[data-theme="light"] .footer-logo-sub       { color: #4a4a4a !important; }
 html[data-theme="light"] .footer-copy           { color: rgba(255,255,255,.6) !important; }
-html[data-theme="light"] .footer-links a        { color: rgba(255,255,255,.28) !important; }
-html[data-theme="light"] .footer-links a:hover  { color: var(--o) !important; }
+html[data-theme="light"] .footer-links a        { color: rgba(255,255,255,.72) !important; }
+html[data-theme="light"] .footer-links a:hover  { color: #2ED5A0 !important; }
 
 /* ══════════════════════════════════════════════════════
    VISUAL DEPTH — Light Mode Sektionen lebendiger machen
