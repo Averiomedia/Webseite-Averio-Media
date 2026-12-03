@@ -149,6 +149,43 @@ body { background: var(--bg); }
   font-style: italic; line-height: 1.75; margin: 0;
 }
 
+/* ── SHOWCASE / MOCKUPS ── */
+.fw-showcase { position: relative; padding: 10px 5vw 100px; overflow: hidden; }
+.fw-showcase::before {
+  content:''; position:absolute; left:50%; top:18%; transform:translateX(-50%);
+  width:min(900px,92vw); height:420px;
+  background:radial-gradient(ellipse at center, rgba(1,107,79,.15), transparent 70%);
+  pointer-events:none;
+}
+.fw-sc-label {
+  text-align:center; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:rgba(255,255,255,.35); margin-bottom:40px;
+  display:flex; align-items:center; justify-content:center; gap:14px;
+}
+.fw-sc-label::before,.fw-sc-label::after{content:'';width:36px;height:1px;background:rgba(255,255,255,.15);}
+.mock-stage { position:relative; max-width:960px; margin:0 auto; perspective:1500px; }
+.mock-browser {
+  position:relative; border-radius:16px; overflow:hidden; background:#151515;
+  box-shadow:0 50px 120px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.09), 0 0 90px rgba(1,107,79,.12);
+  transform:rotateX(14deg) rotateY(-4deg); transform-origin:50% 100%; will-change:transform;
+}
+.mock-bar { display:flex; align-items:center; gap:12px; padding:12px 16px; background:#1d1d1f; border-bottom:1px solid rgba(255,255,255,.06); }
+.mock-dots { display:flex; gap:7px; }
+.mock-dots span { width:11px;height:11px;border-radius:50%; }
+.mock-dots span:nth-child(1){background:#ff5f57;} .mock-dots span:nth-child(2){background:#febc2e;} .mock-dots span:nth-child(3){background:#28c840;}
+.mock-url {
+  flex:1; max-width:320px; margin:0 auto; text-align:center;
+  font-size:11.5px; color:rgba(255,255,255,.45);
+  background:rgba(255,255,255,.06); border-radius:6px; padding:5px 12px;
+}
+.mock-view img { display:block; width:100%; height:auto; }
+
+html[data-theme="light"] .fw-sc-label          { color: #868E96 !important; }
+html[data-theme="light"] .fw-sc-label::before,
+html[data-theme="light"] .fw-sc-label::after   { background: #DEE2E6 !important; }
+html[data-theme="light"] .mock-url             { color: #868E96 !important; background: rgba(0,0,0,.05) !important; }
+html[data-theme="light"] .mock-browser         { box-shadow: 0 40px 90px rgba(0,0,0,.15), 0 0 0 1px #DEE2E6 !important; }
+
 /* ── COMPARE TABLE ── */
 .ch-compare {
   border: 1px solid rgba(255,255,255,.1); border-radius: 16px;
@@ -377,8 +414,8 @@ html[data-theme="light"] .ch-compare tbody td  { color: #495057 !important; bord
       Alle Cases
     </a>
     <div class="ch-tags">
-      <span class="ch-tag accent">Immobiliensachverst&auml;ndige &middot; Gutachterin</span>
-      <span class="ch-tag">Google Ads + Offline-Conversions</span>
+      <span class="ch-tag accent">Sachverst&auml;ndigenb&uuml;ro &middot; Gutachterin</span>
+      <span class="ch-tag">Landingpage + Google Ads</span>
       <span class="ch-tag">Bamberg &amp; Franken</span>
     </div>
     <h1 class="ch-h1">
@@ -403,6 +440,22 @@ html[data-theme="light"] .ch-compare tbody td  { color: #495057 !important; bord
   </div>
 </section>
 
+<!-- SHOWCASE: Landingpage-Mockup -->
+<section class="fw-showcase">
+  <div class="fw-sc-label reveal">Die Landingpage f&uuml;r Immobiliengutachten</div>
+  <div class="mock-stage reveal">
+    <div class="mock-browser" id="mockBrowser">
+      <div class="mock-bar">
+        <div class="mock-dots"><span></span><span></span><span></span></div>
+        <div class="mock-url">immobilienbewertung-krause.de</div>
+      </div>
+      <div class="mock-view">
+        <img src="case-kg-hero.webp" alt="Landingpage immobilienbewertung-krause.de &ndash; Immobiliengutachterin Bamberg" width="1440" height="900" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTENT -->
 <div class="ch-content">
 
@@ -416,9 +469,9 @@ html[data-theme="light"] .ch-compare tbody td  { color: #495057 !important; bord
         <span>Immobiliensachverst&auml;ndige &middot; Bamberg &amp; Franken</span>
       </div>
     </div>
-    <p>Angela Krause ist Immobiliensachverst&auml;ndige und Gutachterin in Bamberg. Sie bietet Immobilienbewertungen, Wertgutachten und Bauschadensbewertungen an. Google Ads lief bereits &ndash; mit Berichten, die beeindruckende Zahlen zeigten.</p>
-    <p>Doch beim genauen Hinsehen wurde klar: Die Berichte stimmten nicht mit der Realit&auml;t &uuml;berein. Rund 280 gemeldete Conversions im Jahr standen nur knapp 70 echten Anfragen gegen&uuml;ber. Allein im M&auml;rz wurden 27 Conversions gemeldet &ndash; tats&auml;chlich eingegangen waren 9.</p>
-    <p>Das Konto meldete Erfolge, die es nicht gab. Und die echten Anfragen wurden weniger statt mehr.</p>
+    <p>Angela Krause ist Immobiliensachverst&auml;ndige und Gutachterin in Bamberg &ndash; dreifach DEKRA- und IQ-ZERT-zertifiziert mit &uuml;ber 24 Jahren Erfahrung. Sie bietet Immobilienbewertungen, Wertgutachten und Bauschadensbewertungen an.</p>
+    <p>F&uuml;r ihr Sachverst&auml;ndigenb&uuml;ro haben wir eine eigene Landingpage auf FunnelCockpit gebaut: immobilienbewertung-krause.de &ndash; mit qualifizierendem Lead-Funnel, der Anlass, Objektart und Erreichbarkeit direkt abfragt. Dazu liefen Google-Ads-Kampagnen.</p>
+    <p>Doch beim genauen Hinsehen wurde klar: Die Berichte stimmten nicht mit der Realit&auml;t &uuml;berein. Rund 280 gemeldete Conversions im Jahr standen nur knapp 70 echten Anfragen gegen&uuml;ber. Allein im M&auml;rz wurden 27 Conversions gemeldet &ndash; tats&auml;chlich eingegangen waren 9. Das Konto meldete Erfolge, die es nicht gab.</p>
   </div>
   <div class="ch-divider"></div>
 
@@ -522,20 +575,20 @@ html[data-theme="light"] .ch-compare tbody td  { color: #495057 !important; bord
 <div class="ch-more">
   <div class="ch-more-label" style="max-width:1200px;margin:0 auto 2.5rem">Weitere Fallstudien</div>
   <div class="ch-more-grid">
-    <a href="/case-fliesenwerk" class="ch-more-card">
-      <div class="ch-more-card-tag">Handwerk &middot; Bayern</div>
-      <div class="ch-more-card-title">Fliesenwerk Odelzhausen: Von Empfehlungen zu planbarem Wachstum.</div>
-      <div class="ch-more-card-metric">Erste Anfragen &lt; 4 Wochen &middot; +1 Mitarbeiter</div>
+    <a href="/case-krause" class="ch-more-card">
+      <div class="ch-more-card-tag">Immobilienb&uuml;ro &middot; Bamberg</div>
+      <div class="ch-more-card-title">Krause Immobilien: Neue Website und erste Anfragen &uuml;ber Google.</div>
+      <div class="ch-more-card-metric">Custom Website + Google Ads &middot; 4 Regionen</div>
     </a>
     <a href="/case-kosmetikkultur" class="ch-more-card">
       <div class="ch-more-card-tag">Kosmetikstudio &middot; Wei&szlig;enburg</div>
       <div class="ch-more-card-title">Kosmetikkultur: Leere Termine zu zweistelligen Neubuchungen.</div>
       <div class="ch-more-card-metric">10+ Neubuchungen im ersten Monat</div>
     </a>
-    <a href="/case-lavue" class="ch-more-card">
-      <div class="ch-more-card-tag">Kosmetikstudio &middot; Bern</div>
-      <div class="ch-more-card-title">La vue Beauty: Von 0&ndash;5 zu zweistelligen Conversions.</div>
-      <div class="ch-more-card-metric">25+ Conversions ab 2. Monat &middot; 500&nbsp;&euro; Budget</div>
+    <a href="/case-fliesenwerk" class="ch-more-card">
+      <div class="ch-more-card-tag">Handwerk &middot; Bayern</div>
+      <div class="ch-more-card-title">Fliesenwerk Odelzhausen: Von Empfehlungen zu planbarem Wachstum.</div>
+      <div class="ch-more-card-metric">Erste Anfragen &lt; 4 Wochen &middot; +1 Mitarbeiter</div>
     </a>
   </div>
 </div>
@@ -565,6 +618,13 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
     });
+  });
+  gsap.utils.toArray('.mock-browser').forEach(mb => {
+    gsap.fromTo(mb,
+      { rotateX: 14, rotateY: -4, y: 40 },
+      { rotateX: 0, rotateY: 0, y: 0, ease: 'none',
+        scrollTrigger: { trigger: mb.closest('.mock-stage') || mb.parentElement, start: 'top 85%', end: 'top 25%', scrub: 1 } }
+    );
   });
 });
 </script>
