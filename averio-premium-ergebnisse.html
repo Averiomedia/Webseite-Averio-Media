@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
@@ -79,15 +79,32 @@ body { background: var(--bg); }
   top: -100px; left: 50%;
   transform: translateX(-50%);
   width: 900px; height: 600px;
-  background: radial-gradient(ellipse, rgba(1,107,79,.07) 0%, transparent 65%);
+  background: radial-gradient(ellipse, rgba(1,107,79,.16) 0%, transparent 65%);
   pointer-events: none;
+  z-index: 0;
+}
+.erg-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.075) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 0%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+.erg-hero > * { position: relative; z-index: 1; }
+.erg-eyebrow svg { animation: ergPulse 2.6s ease-in-out infinite; transform-origin: center; }
+@keyframes ergPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.4); opacity: .5; }
 }
 .erg-eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-  color: #016B4F; font-weight: 600; margin-bottom: 1.5rem;
-  border: 1px solid rgba(1,107,79,.22); border-radius: 100px;
-  padding: 6px 18px 6px 10px; background: rgba(1,107,79,.06);
+  color: #2ED5A0; font-weight: 600; margin-bottom: 1.5rem;
+  border: 1px solid rgba(46,213,160,.3); border-radius: 100px;
+  padding: 6px 18px 6px 10px; background: rgba(46,213,160,.08);
 }
 .erg-h1 {
   font-family: 'Figtree', sans-serif;
@@ -99,125 +116,211 @@ body { background: var(--bg); }
 .erg-h1 .accent { color: #016B4F; }
 /* ── STATS STRIP ── */
 .erg-stats {
-  display: flex; align-items: center; justify-content: center;
-  gap: 0; flex-wrap: wrap;
-  border-top: 1px solid rgba(255,255,255,.06);
-  border-bottom: 1px solid rgba(255,255,255,.06);
-  margin: 60px 0;
-  background: rgba(255,255,255,.08);
+  position: relative;
+  max-width: 1200px; margin: -40px auto 70px;
+  padding: 0 24px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
 .erg-stat {
-  flex: 1; min-width: 160px;
-  padding: 2.5rem 2rem;
+  position: relative; overflow: hidden;
+  padding: 1.5rem 1rem 1.35rem;
   text-align: center;
-  border-right: 1px solid rgba(255,255,255,.06);
+  background: linear-gradient(165deg, rgba(255,255,255,.06), rgba(255,255,255,.018));
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
-.erg-stat:last-child { border-right: none; }
+.erg-stat::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 90% at 50% 0%, rgba(1,107,79,.25), transparent 70%);
+  opacity: 0; transition: opacity .35s ease; pointer-events: none;
+}
+.erg-stat:hover { transform: translateY(-4px); border-color: rgba(1,107,79,.45); box-shadow: 0 22px 45px -25px rgba(1,107,79,.7); }
+.erg-stat:hover::before { opacity: 1; }
+.erg-stat-ic {
+  position: relative; z-index: 1;
+  width: 34px; height: 34px; margin: 0 auto .85rem;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: rgba(1,107,79,.14);
+  border: 1px solid rgba(1,107,79,.3);
+  color: #2ED5A0;
+}
 .erg-stat-num {
+  position: relative; z-index: 1;
   font-family: 'Figtree', sans-serif;
-  font-size: clamp(2rem, 3.5vw, 2.8rem);
-  font-weight: 800; color: #016B4F;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800; color: #2ED5A0;
   letter-spacing: -.03em; line-height: 1;
-  margin-bottom: .35rem;
+  margin-bottom: .45rem;
 }
 .erg-stat-label {
-  font-size: 12px; color: rgba(255,255,255,.35);
-  letter-spacing: .06em; text-transform: uppercase;
+  position: relative; z-index: 1;
+  font-size: 11px; color: rgba(255,255,255,.6);
+  letter-spacing: .07em; text-transform: uppercase;
+  line-height: 1.45;
 }
 /* ── CASES SECTION ── */
 .erg-section-wrap { background: var(--bg2); }
 .erg-section {
   max-width: 1200px; margin: 0 auto;
-  padding: 0 24px 100px;
+  padding: 80px 24px 100px;
 }
 .erg-section-label {
   font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
-  color: rgba(255,255,255,.25); margin-bottom: 3.5rem;
+  color: rgba(255,255,255,.55); margin-bottom: 1.25rem;
   display: flex; align-items: center; gap: 14px;
 }
 .erg-section-label::after {
   content: ''; flex: 1; height: 1px;
-  background: rgba(255,255,255,.07);
+  background: rgba(255,255,255,.09);
+}
+.erg-section-head-row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap;
+}
+.erg-section-title {
+  font-family: 'Figtree', sans-serif;
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+  color: #fff; margin: 0;
+}
+.erg-section-title .accent { color: #016B4F; }
+.erg-section-sub {
+  font-size: .95rem; line-height: 1.6;
+  color: rgba(255,255,255,.55);
+  max-width: 620px; margin: .85rem 0 0;
+}
+.cs-count {
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 100px; padding: 8px 17px;
+  white-space: nowrap;
 }
 .case-tag {
   font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
   padding: 4px 12px; border-radius: 100px;
-  border: 1px solid rgba(255,255,255,.1);
-  color: rgba(255,255,255,.4);
+  border: 1px solid rgba(255,255,255,.13);
+  color: rgba(255,255,255,.62);
 }
-.case-tag.accent { border-color: rgba(1,107,79,.3); color: #016B4F; background: rgba(1,107,79,.06); }
+.case-tag.accent { border-color: rgba(46,213,160,.35); color: #2ED5A0; background: rgba(46,213,160,.08); }
 /* ── CTA SECTION ── */
 .erg-cta {
   text-align: center;
-  padding: 80px 24px 100px;
+  padding: 90px 24px 100px;
   position: relative; overflow: hidden;
   background: var(--bg3);
 }
 .erg-cta::before {
   content: '';
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: 600px; height: 400px;
-  background: radial-gradient(ellipse, rgba(1,107,79,.08) 0%, transparent 65%);
+  position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 780px; height: 480px;
+  background: radial-gradient(ellipse, rgba(1,107,79,.16) 0%, transparent 65%);
   pointer-events: none;
+}
+.erg-cta::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 70% at 50% 40%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 55% 70% at 50% 40%, #000 0%, transparent 72%);
+  pointer-events: none;
+}
+.erg-cta-panel {
+  position: relative; z-index: 1;
+  max-width: 760px; margin: 0 auto;
+  padding: 3.25rem 2.5rem 2.75rem;
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 50px 100px -60px rgba(0,0,0,.95);
+  backdrop-filter: blur(6px);
 }
 .erg-cta-h2 {
   font-family: 'Figtree', sans-serif;
-  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.9rem);
   font-weight: 800; line-height: 1.1;
   letter-spacing: -.03em; color: #fff;
   margin-bottom: 1rem;
 }
 .erg-cta-h2 .accent { color: #016B4F; }
 .erg-cta-sub {
-  font-size: 1rem; color: rgba(255,255,255,.4);
-  margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto;
+  font-size: 1rem; color: rgba(255,255,255,.6);
+  margin-bottom: 2.25rem; max-width: 480px; margin-left: auto; margin-right: auto;
   line-height: 1.65;
 }
 .erg-cta-actions {
   display: flex; align-items: center; justify-content: center; gap: 1rem;
   flex-wrap: wrap;
 }
+.erg-cta-trust {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px 22px; flex-wrap: wrap;
+  margin-top: 1.75rem;
+  font-size: 12.5px; color: rgba(255,255,255,.6);
+}
+.erg-cta-trust span { display: inline-flex; align-items: center; gap: 7px; }
+.erg-cta-trust svg { color: #2ED5A0; flex-shrink: 0; }
 /* ── FOOTER ── */
 .erg-footer {
   text-align: center; padding: 40px 24px;
-  font-size: 12px; color: rgba(255,255,255,.2);
+  font-size: 12px; color: rgba(255,255,255,.5);
   border-top: 1px solid rgba(255,255,255,.06);
 }
-.erg-footer a { color: rgba(255,255,255,.35); text-decoration: none; }
-.erg-footer a:hover { color: #016B4F; }
-/* ── LA VUE BEAUTY LOGO ── */
-.lavue-visual::before {
-  background: radial-gradient(ellipse 70% 70% at 40% 50%, rgba(75,180,165,.15) 0%, transparent 70%) !important;
-}
+.erg-footer a { color: rgba(255,255,255,.72); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); }
+.erg-footer a:hover { color: #2ED5A0; text-decoration-color: #2ED5A0; }
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
-  .erg-stat { min-width: 140px; }
+  .erg-stats { grid-template-columns: repeat(2, 1fr); margin-top: -30px; }
+}
+@media (max-width: 720px) {
+  .erg-section { padding-top: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .erg-eyebrow svg { animation: none; }
+  .cs-card, .cs-mock-view img, .erg-stat { transition: none; }
 }
 /* ── LIGHT MODE ───────────────────────────────────────── */
 html[data-theme="light"] body                        { color: #0D1117 !important; }
 /* Hero */
 html[data-theme="light"] .erg-h1                    { color: #0D1117 !important; }
+html[data-theme="light"] .erg-hero::after           { background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px) !important; }
+html[data-theme="light"] .erg-eyebrow               { background: rgba(1,107,79,.07) !important; border-color: rgba(1,107,79,.25) !important; color: #016B4F !important; }
 /* Stats strip */
-html[data-theme="light"] .erg-stats                 { background: #F0F1F3 !important; border-color: #DEE2E6 !important; }
-html[data-theme="light"] .erg-stat                  { border-right-color: #DEE2E6 !important; }
-html[data-theme="light"] .erg-stat-label            { color: #868E96 !important; }
+html[data-theme="light"] .erg-stats                 { background: transparent !important; }
+html[data-theme="light"] .erg-stat                  { background: #fff !important; border-color: #E9ECEF !important; box-shadow: 0 6px 18px -14px rgba(0,0,0,.35); }
+html[data-theme="light"] .erg-stat-ic               { background: rgba(1,107,79,.09) !important; border-color: rgba(1,107,79,.25) !important; color: #016B4F !important; }
+html[data-theme="light"] .erg-stat-num              { color: #016B4F !important; }
+html[data-theme="light"] .erg-stat-label            { color: #495057 !important; }
 /* Cases section wrapper */
 html[data-theme="light"] .erg-section-wrap          { background: #F8F9FA !important; }
-html[data-theme="light"] .erg-section-label         { color: #ADB5BD !important; }
+html[data-theme="light"] .erg-section-label         { color: #666E76 !important; }
 html[data-theme="light"] .erg-section-label::after  { background: #DEE2E6 !important; }
-html[data-theme="light"] .case-tag                  { color: #868E96 !important; border-color: #DEE2E6 !important; }
+html[data-theme="light"] .erg-section-title         { color: #0D1117 !important; }
+html[data-theme="light"] .erg-section-sub           { color: #495057 !important; }
+html[data-theme="light"] .cs-count                  { color: #495057 !important; background: #fff !important; border-color: #DEE2E6 !important; }
+html[data-theme="light"] .case-tag                  { color: #666E76 !important; border-color: #CED4DA !important; }
+html[data-theme="light"] .case-tag.accent           { color: #016B4F !important; border-color: rgba(1,107,79,.35) !important; background: rgba(1,107,79,.08) !important; }
 /* CTA */
 html[data-theme="light"] .erg-cta                   { background: #F8F9FA !important; }
+html[data-theme="light"] .erg-cta::after            { background-image: radial-gradient(rgba(0,0,0,.06) 1px, transparent 1px) !important; }
+html[data-theme="light"] .erg-cta-panel             { background: #fff !important; border-color: #E9ECEF !important; box-shadow: 0 30px 60px -45px rgba(0,0,0,.45); }
 html[data-theme="light"] .erg-cta-h2                { color: #0D1117 !important; }
 html[data-theme="light"] .erg-cta-sub               { color: #495057 !important; }
+html[data-theme="light"] .erg-cta-trust             { color: #495057 !important; }
+html[data-theme="light"] .erg-cta-trust svg         { color: #016B4F !important; }
 /* Footer */
-html[data-theme="light"] .erg-footer                { color: #ADB5BD !important; border-top-color: #E9ECEF !important; }
-html[data-theme="light"] .erg-footer a              { color: #868E96 !important; }
+html[data-theme="light"] .erg-footer                { color: #666E76 !important; border-top-color: #E9ECEF !important; }
+html[data-theme="light"] .erg-footer a              { color: #495057 !important; }
 /* ── Hero subtitle + CTA ── */
 .erg-hero-sub {
   font-family: 'Figtree', sans-serif;
   font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6;
-  color: rgba(255,255,255,.5); max-width: 620px;
+  color: rgba(255,255,255,.62); max-width: 620px;
   margin: 0 auto 2.25rem;
 }
 .erg-hero-cta { display: flex; justify-content: center; }
@@ -225,103 +328,185 @@ html[data-theme="light"] .erg-hero-sub { color: #495057 !important; }
 /* ── Filter ── */
 .cs-filter {
   display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 10px; margin: 0 0 2.75rem;
+  gap: 9px; margin: 2.5rem 0 2.5rem;
 }
 .cs-filter-btn {
   font-family: 'Figtree', sans-serif;
   font-size: 13px; font-weight: 600; letter-spacing: .01em;
-  color: rgba(255,255,255,.55);
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 100px; padding: 9px 20px;
+  color: rgba(255,255,255,.7);
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 100px; padding: 10px 21px;
   cursor: pointer; transition: all .25s ease;
 }
-.cs-filter-btn:hover { color: #fff; border-color: rgba(1,107,79,.4); }
+.cs-filter-btn:hover { color: #fff; border-color: rgba(46,213,160,.45); background: rgba(46,213,160,.08); }
 .cs-filter-btn.active {
-  color: #fff; background: rgba(1,107,79,.14);
-  border-color: rgba(1,107,79,.5);
+  color: #062A20; background: #2ED5A0;
+  border-color: #2ED5A0;
+  box-shadow: 0 10px 24px -14px rgba(46,213,160,.9);
 }
-html[data-theme="light"] .cs-filter-btn { color: #495057; background: #F0F1F3; border-color: #DEE2E6; }
-html[data-theme="light"] .cs-filter-btn.active { color: #016B4F; background: rgba(1,107,79,.1); border-color: rgba(1,107,79,.4); }
+.cs-filter-btn:focus-visible { outline: 2px solid #2ED5A0; outline-offset: 3px; }
+html[data-theme="light"] .cs-filter-btn { color: #495057; background: #fff; border-color: #DEE2E6; }
+html[data-theme="light"] .cs-filter-btn:hover { color: #016B4F; border-color: rgba(1,107,79,.4); background: rgba(1,107,79,.06); }
+html[data-theme="light"] .cs-filter-btn.active { color: #fff; background: #016B4F; border-color: #016B4F; box-shadow: 0 10px 24px -14px rgba(1,107,79,.9); }
 /* ── Card grid ── */
 .cs-grid {
   display: grid; grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  gap: 26px;
 }
-@media (max-width: 720px) { .cs-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .cs-grid { grid-template-columns: 1fr; gap: 22px; } }
 .cs-card {
   position: relative; display: flex; flex-direction: column;
-  background: rgba(255,255,255,.03);
-  border: 1px solid rgba(255,255,255,.07);
-  border-radius: 18px; overflow: hidden;
-  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 20px; overflow: hidden;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.2,.7,.3,1), border-color .35s ease, box-shadow .35s ease;
 }
 .cs-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(1,107,79,.35);
-  box-shadow: 0 20px 50px -20px rgba(1,107,79,.25);
+  transform: translateY(-6px);
+  border-color: rgba(46,213,160,.4);
+  box-shadow: 0 30px 60px -30px rgba(1,107,79,.75), 0 0 0 1px rgba(46,213,160,.1);
 }
 .cs-card-link {
-  position: absolute; inset: 0; z-index: 5;
+  position: absolute; inset: 0; z-index: 6;
 }
+.cs-card-link:focus-visible { outline: 2px solid #2ED5A0; outline-offset: -5px; border-radius: 20px; }
+/* Visual: Browser-Mockup mit echtem Website-Screenshot */
 .cs-card-visual {
-  position: relative; height: 165px;
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(135deg,#0f2a20,#0a1512);
-  border-bottom: 1px solid rgba(255,255,255,.05);
+  position: relative;
+  padding: 14px 14px 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(1,107,79,.3), transparent 70%),
+    linear-gradient(165deg, #0e1613, #060a09);
 }
-.lavue-visual { background: linear-gradient(135deg,#2a1a2e,#150a18); }
-.cs-card-visual--screenshot { height: 200px; }
-.cs-card-visual--screenshot .cs-card-metric {
-  position: relative; z-index: 2;
-  background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
-  padding: 10px 20px; border-radius: 10px;
+.cs-card-visual::after {
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 78px;
+  background: linear-gradient(to top, rgba(3,7,6,.92), rgba(3,7,6,.55) 45%, transparent);
+  pointer-events: none; z-index: 2;
 }
-.cs-card-metric {
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  text-align: center;
+.cs-mock {
+  position: relative; z-index: 1;
+  border-radius: 12px; overflow: hidden;
+  background: #151515;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 22px 45px -20px rgba(0,0,0,.95);
 }
-.cs-card-metric-num {
+.cs-mock-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 11px;
+  background: #1d1d1f;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.cs-mock-dots { display: flex; gap: 5px; flex-shrink: 0; }
+.cs-mock-dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.cs-mock-dots i:nth-child(1) { background: #ff5f57; }
+.cs-mock-dots i:nth-child(2) { background: #febc2e; }
+.cs-mock-dots i:nth-child(3) { background: #28c840; }
+.cs-mock-url {
+  flex: 1; text-align: center;
+  font-size: 10px; letter-spacing: .02em;
+  color: rgba(255,255,255,.62);
+  background: rgba(255,255,255,.07);
+  border-radius: 5px; padding: 3px 9px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cs-mock-view { position: relative; height: 168px; overflow: hidden; background: #0a0a0a; }
+.cs-mock-view img {
+  display: block; width: 100%; height: auto;
+  transition: transform .6s cubic-bezier(.2,.7,.3,1);
+}
+.cs-card:hover .cs-mock-view img { transform: scale(1.05); }
+/* KPI-Pill auf dem Screenshot */
+.cs-card-kpi {
+  position: absolute; left: 26px; bottom: -20px; z-index: 3;
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 15px 9px 12px;
+  border-radius: 12px;
+  background: rgba(5,10,9,.78);
+  border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 32px -14px rgba(0,0,0,.9);
+}
+.cs-card-kpi::before {
+  content: ''; width: 3px; height: 26px; border-radius: 3px;
+  background: #2ED5A0; flex-shrink: 0;
+}
+.cs-card-kpi b {
   font-family: 'Figtree', sans-serif;
-  font-size: 2.4rem; font-weight: 800; color: #fff;
-  letter-spacing: -.03em; line-height: 1;
+  font-size: 1.3rem; font-weight: 800; color: #fff;
+  letter-spacing: -.02em; line-height: 1; white-space: nowrap;
 }
-.cs-card-metric-key {
-  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
-  color: rgba(255,255,255,.45);
+.cs-card-kpi span {
+  font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255,255,255,.7); line-height: 1.3; max-width: 96px;
 }
+/* Hover-Pfeil oben rechts */
+.cs-card-go {
+  position: absolute; top: 58px; right: 26px; z-index: 4;
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(5,10,9,.75);
+  border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #2ED5A0;
+  opacity: 0; transform: translateY(-8px) scale(.9);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+.cs-card:hover .cs-card-go { opacity: 1; transform: none; }
+/* Body */
 .cs-card-body {
-  display: flex; flex-direction: column; gap: 12px;
-  padding: 1.5rem 1.5rem 1.6rem; flex: 1;
+  display: flex; flex-direction: column; gap: 11px;
+  padding: 1.85rem 1.5rem 1.5rem; flex: 1;
 }
 .cs-card-tags { display: flex; gap: 7px; flex-wrap: wrap; }
 .cs-card-tags .case-tag { font-size: 10px; padding: 3px 10px; }
 .cs-card-title {
   font-family: 'Figtree', sans-serif;
-  font-size: 1.3rem; font-weight: 700; color: #fff;
+  font-size: 1.35rem; font-weight: 700; color: #fff;
   letter-spacing: -.02em; line-height: 1.15; margin: 0;
 }
 .cs-card-teaser {
-  font-size: .9rem; line-height: 1.55;
-  color: rgba(255,255,255,.45); margin: 0; flex: 1;
+  font-size: .9rem; line-height: 1.6;
+  color: rgba(255,255,255,.62); margin: 0;
+}
+.cs-card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.cs-card-domain {
+  font-size: 11.5px; color: rgba(255,255,255,.5);
+  letter-spacing: .02em; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
 }
 .cs-card-cta {
   display: inline-flex; align-items: center; gap: 7px;
-  font-size: 13px; font-weight: 600; color: #016B4F;
-  margin-top: 4px;
+  font-size: 13px; font-weight: 700; color: #2ED5A0;
+  white-space: nowrap;
 }
-.cs-card:hover .cs-card-cta svg { transform: translateX(3px); }
-.cs-card-cta svg { transition: transform .25s ease; }
+.cs-card:hover .cs-card-cta svg { transform: translateX(4px); }
+.cs-card-cta svg { transition: transform .25s ease; flex-shrink: 0; }
+@media (max-width: 560px) { .cs-card-domain { display: none; } }
 /* Light theme cards */
-html[data-theme="light"] .cs-card { background: #fff; border-color: #E9ECEF; }
+html[data-theme="light"] .cs-card { background: #fff; border-color: #E9ECEF; box-shadow: 0 8px 24px -22px rgba(0,0,0,.5); }
+html[data-theme="light"] .cs-card:hover { border-color: rgba(1,107,79,.35); box-shadow: 0 30px 60px -35px rgba(1,107,79,.55); }
+html[data-theme="light"] .cs-card-visual { background: radial-gradient(ellipse 90% 70% at 50% 0%, rgba(1,107,79,.14), transparent 70%), linear-gradient(165deg, #EDF3F1, #E3E9E7); }
 html[data-theme="light"] .cs-card-title { color: #0D1117; }
 html[data-theme="light"] .cs-card-teaser { color: #495057; }
-html[data-theme="light"] .cs-card-metric-key { color: #868E96; }
+html[data-theme="light"] .cs-card-foot { border-top-color: #EDEFF1; }
+html[data-theme="light"] .cs-card-domain { color: #666E76; }
+html[data-theme="light"] .cs-card-cta { color: #016B4F; }
+html[data-theme="light"] .cs-card-go { background: rgba(255,255,255,.9); border-color: #DEE2E6; color: #016B4F; }
 .cs-empty {
-  text-align: center; color: rgba(255,255,255,.4);
+  text-align: center; color: rgba(255,255,255,.55);
   font-size: .95rem; margin: 2rem 0;
 }
-html[data-theme="light"] .cs-empty { color: #868E96 !important; }
+html[data-theme="light"] .cs-empty { color: #666E76 !important; }
 </style>
 <script type="application/ld+json">
 {
@@ -480,18 +665,30 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
 <!-- ════ STATS STRIP ════════════════════════════════════ -->
 <div class="erg-stats reveal">
   <div class="erg-stat">
+    <div class="erg-stat-ic" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
     <div class="erg-stat-num">25+</div>
     <div class="erg-stat-label">Zufriedene Kunden</div>
   </div>
   <div class="erg-stat">
+    <div class="erg-stat-ic" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg>
+    </div>
     <div class="erg-stat-num">50+</div>
-    <div class="erg-stat-label">Kampagnen erstellt & optimiert</div>
+    <div class="erg-stat-label">Kampagnen erstellt &amp; optimiert</div>
   </div>
   <div class="erg-stat">
+    <div class="erg-stat-ic" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+    </div>
     <div class="erg-stat-num">100+</div>
     <div class="erg-stat-label">Google Ads Konten analysiert</div>
   </div>
   <div class="erg-stat">
+    <div class="erg-stat-ic" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2"/><path d="m6 11 4 4 4-4 6 6"/><path d="M22 21V11"/></svg>
+    </div>
     <div class="erg-stat-num">&#8722;Ø 40%</div>
     <div class="erg-stat-label">Kosten pro Lead gesenkt</div>
   </div>
@@ -501,7 +698,14 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
 <div class="erg-section-wrap">
 <div class="erg-section">
 
-  <div class="erg-section-label">Echte Kundenprojekte</div>
+  <div class="erg-section-head">
+    <div class="erg-section-label">Echte Kundenprojekte</div>
+    <div class="erg-section-head-row">
+      <h2 class="erg-section-title">Projekte, die <span class="accent">Zahlen sprechen.</span></h2>
+      <span class="cs-count" id="csCount">6 Case Studies</span>
+    </div>
+    <p class="erg-section-sub">Jede Karte zeigt die echte Website des Kunden. Ein Klick öffnet die vollständige Case Study mit Ausgangslage, Maßnahmen und Ergebnissen.</p>
+  </div>
 
   <!-- ── FILTER ── -->
   <div class="cs-filter reveal" id="csFilter">
@@ -517,9 +721,19 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
 
     <!-- La vue Beauty -->
     <article class="cs-card reveal" data-branch="beauty">
-      <a href="/case-lavue" class="cs-card-link" aria-label="Case Study La vue Beauty"></a>
-      <div class="cs-card-visual lavue-visual">
-        <div class="cs-card-metric"><span class="cs-card-metric-num">25+</span><span class="cs-card-metric-key">Conversions / Monat</span></div>
+      <a href="/case-lavue" class="cs-card-link" aria-label="Case Study La vue Beauty ansehen"></a>
+      <div class="cs-card-visual">
+        <div class="cs-mock">
+          <div class="cs-mock-bar">
+            <span class="cs-mock-dots"><i></i><i></i><i></i></span>
+            <span class="cs-mock-url">lavuebeauty.ch</span>
+          </div>
+          <div class="cs-mock-view">
+            <img src="case-lv-hero.webp" alt="Website von La vue Beauty – Permanent Make-up in Bern und Zürich" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="cs-card-kpi"><b>25+</b><span>Conversions / Monat</span></div>
+        <div class="cs-card-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
       <div class="cs-card-body">
         <div class="cs-card-tags">
@@ -528,17 +742,30 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
         </div>
         <h3 class="cs-card-title">La vue Beauty</h3>
         <p class="cs-card-teaser">Von 0–5 Conversions zu zweistelligen Ergebnissen – bereits ab dem 2. Monat. Mit 500 € Monatsbudget in Bern.</p>
-        <span class="cs-card-cta">Case Study ansehen
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#016B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <div class="cs-card-foot">
+          <span class="cs-card-cta">Case Study ansehen
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="cs-card-domain">lavuebeauty.ch</span>
+        </div>
       </div>
     </article>
 
     <!-- Kosmetikkultur -->
     <article class="cs-card reveal reveal-d1" data-branch="beauty">
-      <a href="/case-kosmetikkultur" class="cs-card-link" aria-label="Case Study Kosmetikkultur"></a>
-      <div class="cs-card-visual" style="background:linear-gradient(135deg,#12352a,#0a1f18)">
-        <div class="cs-card-metric"><span class="cs-card-metric-num">10+</span><span class="cs-card-metric-key">Neubuchungen Monat 1</span></div>
+      <a href="/case-kosmetikkultur" class="cs-card-link" aria-label="Case Study Kosmetikkultur Weißenburg ansehen"></a>
+      <div class="cs-card-visual">
+        <div class="cs-mock">
+          <div class="cs-mock-bar">
+            <span class="cs-mock-dots"><i></i><i></i><i></i></span>
+            <span class="cs-mock-url">kosmetik-kultur.de</span>
+          </div>
+          <div class="cs-mock-view">
+            <img src="case-kk-hero.webp" alt="Website der Kosmetikkultur Weißenburg – Kosmetikstudio in Weißenburg" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="cs-card-kpi"><b>10+</b><span>Neubuchungen Monat 1</span></div>
+        <div class="cs-card-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
       <div class="cs-card-body">
         <div class="cs-card-tags">
@@ -547,17 +774,30 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
         </div>
         <h3 class="cs-card-title">Kosmetikkultur Weißenburg</h3>
         <p class="cs-card-teaser">Leere Termine zu zweistelligen Neubuchungen. Lokale Suchkampagne auf Buchungsintent – ab dem ersten Monat.</p>
-        <span class="cs-card-cta">Case Study ansehen
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#016B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <div class="cs-card-foot">
+          <span class="cs-card-cta">Case Study ansehen
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="cs-card-domain">kosmetik-kultur.de</span>
+        </div>
       </div>
     </article>
 
     <!-- Fliesenwerk -->
     <article class="cs-card reveal reveal-d2" data-branch="handwerk">
-      <a href="/case-fliesenwerk" class="cs-card-link" aria-label="Case Study Fliesenwerk"></a>
-      <div class="cs-card-visual" style="background:linear-gradient(135deg,#1a2e1e,#0c1610)">
-        <div class="cs-card-metric"><span class="cs-card-metric-num">&lt; 4 Wo.</span><span class="cs-card-metric-key">bis ersten Anfragen</span></div>
+      <a href="/case-fliesenwerk" class="cs-card-link" aria-label="Case Study Fliesenwerk Odelzhausen ansehen"></a>
+      <div class="cs-card-visual">
+        <div class="cs-mock">
+          <div class="cs-mock-bar">
+            <span class="cs-mock-dots"><i></i><i></i><i></i></span>
+            <span class="cs-mock-url">fliesenwerk.org</span>
+          </div>
+          <div class="cs-mock-view">
+            <img src="case-fw-hero.webp" alt="Website des Fliesenwerk Odelzhausen – Fliesenleger in Dachau und München" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="cs-card-kpi"><b>&lt; 4 Wo.</b><span>bis ersten Anfragen</span></div>
+        <div class="cs-card-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
       <div class="cs-card-body">
         <div class="cs-card-tags">
@@ -566,17 +806,30 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
         </div>
         <h3 class="cs-card-title">Fliesenwerk Odelzhausen</h3>
         <p class="cs-card-teaser">Von Empfehlungen zu planbarem Wachstum. Neue Aufträge und ein neuer Mitarbeiter – bei regionalem Fokus.</p>
-        <span class="cs-card-cta">Case Study ansehen
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#016B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <div class="cs-card-foot">
+          <span class="cs-card-cta">Case Study ansehen
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="cs-card-domain">fliesenwerk.org</span>
+        </div>
       </div>
     </article>
 
     <!-- Alpha Engineering -->
     <article class="cs-card reveal reveal-d3" data-branch="b2b">
-      <a href="/case-alphaengineering" class="cs-card-link" aria-label="Case Study Alpha Engineering"></a>
-      <div class="cs-card-visual" style="background:linear-gradient(135deg,#14283a,#0a1520)">
-        <div class="cs-card-metric"><span class="cs-card-metric-num">&#8722;40%</span><span class="cs-card-metric-key">Kosten pro Lead</span></div>
+      <a href="/case-alphaengineering" class="cs-card-link" aria-label="Case Study Alpha Engineering ansehen"></a>
+      <div class="cs-card-visual">
+        <div class="cs-mock">
+          <div class="cs-mock-bar">
+            <span class="cs-mock-dots"><i></i><i></i><i></i></span>
+            <span class="cs-mock-url">alphabau-ing.de</span>
+          </div>
+          <div class="cs-mock-view">
+            <img src="case-al-hero.webp" alt="Website der Alpha Engineering – Ingenieurbüro in Düsseldorf" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="cs-card-kpi"><b>&#8722;40%</b><span>Kosten pro Lead</span></div>
+        <div class="cs-card-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
       <div class="cs-card-body">
         <div class="cs-card-tags">
@@ -585,16 +838,30 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
         </div>
         <h3 class="cs-card-title">Alpha Engineering</h3>
         <p class="cs-card-teaser">Nur noch Anfragen mit echter Kaufabsicht. Konsequenter Keyword-Ausschluss senkte die Lead-Kosten um 40 %.</p>
-        <span class="cs-card-cta">Case Study ansehen
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#016B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <div class="cs-card-foot">
+          <span class="cs-card-cta">Case Study ansehen
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="cs-card-domain">alphabau-ing.de</span>
+        </div>
       </div>
     </article>
 
     <!-- Krause Immobilien – Maklerin -->
     <article class="cs-card reveal reveal-d3" data-branch="immobilien">
-      <a href="/case-krause" class="cs-card-link" aria-label="Case Study Krause Immobilien"></a>
-      <div class="cs-card-visual cs-card-visual--screenshot" style="background:url('case-kr-hero.webp') center top/cover no-repeat">
+      <a href="/case-krause" class="cs-card-link" aria-label="Case Study Krause Immobilien ansehen"></a>
+      <div class="cs-card-visual">
+        <div class="cs-mock">
+          <div class="cs-mock-bar">
+            <span class="cs-mock-dots"><i></i><i></i><i></i></span>
+            <span class="cs-mock-url">krauseimmo.com</span>
+          </div>
+          <div class="cs-mock-view">
+            <img src="case-kr-hero.webp" alt="Website von Krause Immobilien – Immobilienmaklerin in Bamberg" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="cs-card-kpi"><b>4</b><span>Regionen mit Ads bespielt</span></div>
+        <div class="cs-card-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
       <div class="cs-card-body">
         <div class="cs-card-tags">
@@ -603,16 +870,30 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
         </div>
         <h3 class="cs-card-title">Krause Immobilien</h3>
         <p class="cs-card-teaser">Neue Website und Google Ads für Immobilienmaklerin Angela Krause – professioneller Auftritt und planbare Anfragen aus der Region.</p>
-        <span class="cs-card-cta">Case Study ansehen
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#016B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <div class="cs-card-foot">
+          <span class="cs-card-cta">Case Study ansehen
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="cs-card-domain">krauseimmo.com</span>
+        </div>
       </div>
     </article>
 
     <!-- Krause Gutachterin – Sachverständigenbüro -->
     <article class="cs-card reveal reveal-d4" data-branch="immobilien">
-      <a href="/case-krause-gutachterin" class="cs-card-link" aria-label="Case Study Krause Gutachterin"></a>
-      <div class="cs-card-visual cs-card-visual--screenshot" style="background:url('case-kg-hero.webp') center top/cover no-repeat">
+      <a href="/case-krause-gutachterin" class="cs-card-link" aria-label="Case Study Krause Gutachterin ansehen"></a>
+      <div class="cs-card-visual">
+        <div class="cs-mock">
+          <div class="cs-mock-bar">
+            <span class="cs-mock-dots"><i></i><i></i><i></i></span>
+            <span class="cs-mock-url">immobilienbewertung-krause.de</span>
+          </div>
+          <div class="cs-mock-view">
+            <img src="case-kg-hero.webp" alt="Landingpage immobilienbewertung-krause.de – Immobiliengutachterin Bamberg" width="1440" height="900" loading="lazy">
+          </div>
+        </div>
+        <div class="cs-card-kpi"><b>3&times;</b><span>Mehr Kontakte pro Tag</span></div>
+        <div class="cs-card-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
       <div class="cs-card-body">
         <div class="cs-card-tags">
@@ -621,9 +902,12 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
         </div>
         <h3 class="cs-card-title">Krause Gutachterin</h3>
         <p class="cs-card-teaser">Landingpage und Google Ads mit Offline-Conversions für Gutachterin Angela Krause – dreimal mehr Kontakte pro Tag bei sinkenden Kosten.</p>
-        <span class="cs-card-cta">Case Study ansehen
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#016B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <div class="cs-card-foot">
+          <span class="cs-card-cta">Case Study ansehen
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="cs-card-domain">immobilienbewertung-krause.de</span>
+        </div>
       </div>
     </article>
 
@@ -637,19 +921,26 @@ html[data-theme="light"] .cs-empty { color: #868E96 !important; }
 
 <!-- ════ CTA ══════════════════════════════════════════════ -->
 <section class="erg-cta">
-  <div class="erg-eyebrow" style="margin-bottom:1.5rem">
-    <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#016B4F"/></svg>
-    Nächster Schritt
-  </div>
-  <h2 class="erg-cta-h2 reveal">
-    Können wir das auch<br>
-    <span class="accent">für dein Unternehmen?</span>
-  </h2>
-  <p class="erg-cta-sub reveal reveal-d1">
-    In einem kostenlosen Erstgespräch finden wir gemeinsam heraus, was in deinem Konto möglich ist. Ohne Verkaufsdruck.
-  </p>
-  <div class="erg-cta-actions reveal reveal-d2">
-    <a href="/kontakt" class="btn btn-primary btn-arrow magnetic">Jetzt kontaktieren</a>
+  <div class="erg-cta-panel reveal">
+    <div class="erg-eyebrow" style="margin-bottom:1.5rem">
+      <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#016B4F"/></svg>
+      Nächster Schritt
+    </div>
+    <h2 class="erg-cta-h2">
+      Können wir das auch<br>
+      <span class="accent">für dein Unternehmen?</span>
+    </h2>
+    <p class="erg-cta-sub">
+      In einem kostenlosen Erstgespräch finden wir gemeinsam heraus, was in deinem Konto möglich ist. Ohne Verkaufsdruck.
+    </p>
+    <div class="erg-cta-actions">
+      <a href="/kontakt" class="btn btn-primary btn-arrow magnetic">Jetzt kontaktieren</a>
+    </div>
+    <div class="erg-cta-trust">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kostenloses Erstgespräch</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unverbindlich</span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ohne Verkaufsdruck</span>
+    </div>
   </div>
 </section>
 
@@ -720,21 +1011,37 @@ document.addEventListener('DOMContentLoaded', () => {
   var filter = document.getElementById('csFilter');
   var grid = document.getElementById('csGrid');
   var empty = document.getElementById('csEmpty');
+  var count = document.getElementById('csCount');
   if (!filter || !grid) return;
   var btns = filter.querySelectorAll('.cs-filter-btn');
   var cards = grid.querySelectorAll('.cs-card');
+
+  function setCount(n) {
+    if (!count) return;
+    count.textContent = n + (n === 1 ? ' Case Study' : ' Case Studies');
+  }
+  setCount(cards.length);
+
   btns.forEach(function(btn) {
+    if (btn.classList.contains('active')) btn.setAttribute('aria-pressed', 'true');
+    else btn.setAttribute('aria-pressed', 'false');
     btn.addEventListener('click', function() {
       var branch = btn.getAttribute('data-branch');
-      btns.forEach(function(b) { b.classList.remove('active'); });
+      btns.forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       var visible = 0;
       cards.forEach(function(card) {
         var match = branch === 'alle' || card.getAttribute('data-branch') === branch;
         card.style.display = match ? '' : 'none';
         if (match) visible++;
       });
+      setCount(visible);
       if (empty) empty.style.display = visible === 0 ? '' : 'none';
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
   });
 })();
